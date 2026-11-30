@@ -203,7 +203,7 @@ button{background:#e6397a;color:#fff;border:0;cursor:pointer;font-weight:600;min
       <p style="color:#5d5a7a;margin:6px 0 14px">Arma la cotización, revisa la vista previa y descárgala en PDF para enviársela al cliente. El valor se calcula con los precios vigentes y puedes ajustarlo.</p>
       <form id="cf" onsubmit="return false">
         <label>Cliente<input id="ccli" placeholder="Nombre del cliente" maxlength="60"></label>
-        <label>Cédula (opcional)<input id="cced" inputmode="numeric" placeholder="1234567890"></label>
+        <label>Cédula o Nit (opcional)<input id="cced" inputmode="numeric" placeholder="1234567890"></label>
         <label>Celular (opcional)<input id="ctel" type="tel" inputmode="tel" placeholder="3001234567"></label>
         <label>Tipo de evento<select id="ctipo"></select></label>
         <label>Fecha<input id="cfecha" type="date"><small id="canti" hidden>Menos de 2 días de anticipación.</small></label>
@@ -230,7 +230,7 @@ button{background:#e6397a;color:#fff;border:0;cursor:pointer;font-weight:600;min
         <h2 class="s">Datos del evento</h2>
         <div class="grid">
           <div id="qcliW"><span>Cliente</span><b id="qcli"></b></div>
-          <div id="qcedW"><span>Cédula</span><b id="qced"></b></div>
+          <div id="qcedW"><span>Cédula o Nit</span><b id="qced"></b></div>
           <div id="qtelW"><span>Celular</span><b id="qtel"></b></div>
           <div><span>Tipo de evento</span><b id="qtipo"></b></div>
           <div><span>Fecha</span><b id="qfec"></b></div>
@@ -258,7 +258,7 @@ button{background:#e6397a;color:#fff;border:0;cursor:pointer;font-weight:600;min
         <label>Fecha *<input id="rfecha" type="date" required></label>
         <label>Hora (opcional)<span class="h3"><select id="rhh" aria-label="Hora"><option value="">—</option></select><select id="rmm" aria-label="Minutos"><option value="00">:00</option><option value="30">:30</option></select><select id="rap" aria-label="a. m. o p. m."><option value="">a. m./p. m.</option><option value="am">a. m.</option><option value="pm">p. m.</option></select></span><input type="hidden" id="rhora"></label>
         <label>Cliente *<input id="rcli" placeholder="Nombre del cliente" required></label>
-        <label>Cédula del cliente *<input id="rced" inputmode="numeric" placeholder="1234567890" required></label>
+        <label>Cédula del cliente o Nit *<input id="rced" inputmode="numeric" placeholder="1234567890" required></label>
         <label>Celular de contacto *<input id="rtel" type="tel" inputmode="tel" placeholder="3001234567" required></label>
         <label>Tipo de evento *<select id="rtipo"></select></label>
         <label>Ciudad<input id="rciudad" value="Bogotá"></label>
@@ -536,7 +536,7 @@ function cotRender(){
   $("qpn").textContent = p ? p.nombre : "Elige un servicio";
   $("qph").textContent = h ? hT(h)+" de servicio" : "";
   $("qinc").innerHTML="";
-  if(p) ["2 operadores de logística",...p.incluye].forEach(t=>{ const li=document.createElement("li"); li.textContent=t; $("qinc").appendChild(li); });
+  if(p) ["1 o 2 operadores de logística",...p.incluye].forEach(t=>{ const li=document.createElement("li"); li.textContent=t; $("qinc").appendChild(li); });
 
   const total=Math.max(0,+$("ctotal").value||0);
   const ab = $("cabono").value==="otro" ? Math.max(0,+$("cabonoV").value||0) : +$("cabono").value;
