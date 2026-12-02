@@ -131,7 +131,7 @@ const VALOR_APARTADO = 50000;
    se guardan en Firebase (/tarifas) y reemplazan a estos al cargar la página. */
 const PLANES = [
   {id:"basico", img:"img/cabina3601.png", nombre:"Cabina 360", desc:"Grabacion de tu video con efectos de audio y video + Página web del evento.", precios:[180000,300000,450000,580000],
-   incluye:["Página web de tu evento para descargar fotos y videos, sin costo adicional","Qr para descarga inmediata del video","Plataforma estable de 60 cm"]},
+   incluye:["Página web de tu evento para descargar videos, sin costo adicional","Qr para descarga inmediata del video","Plataforma estable de 60 cm"]},
   {id:"pro", img:"img/digital.jpg", nombre:"Digital Pro", desc:"Cabina Digital con efectos(Proms y tira de fotos digital), enviado al instante + Página web del evento.", precios:[200000,370000,540000,680000],
    incluye:["Página web de tu evento para descargar fotos y videos, sin costo adicional","Efectos: confeti, burbujas, corazones, estrellas","Música y cámara lenta","Envío inmediato  (requiere internet)"]},
   {id:"tira", img:"img/impresion-tira.jpg", nombre:"Impresión en tira", desc:"Fotocabina con recuerdos físicos impresos al momento + Página web del evento.", precios:[220000,390000,560000,700000],
