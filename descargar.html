@@ -351,6 +351,47 @@
        Para otro evento, copia el bloque y cambia textos y color.
        Truco: abre descargar.html?editar=1 y usa "Copiar bloque" para generarlo. */
 const TEMAS = [
+   {
+    id: "Jeronimo",
+    buscar: /JERONIMO/i,
+    logo: "img/Bautizo.jpeg",
+    kicker: "",
+    nombre: "",
+    insignia: "Bautizo",
+    fecha: "12 · DICIEMBRE · 2026",
+    dedicatoria: "Gracias por acompañarme en la noche más especial de mi vida. Aquí viven nuestros recuerdos.",
+    titulo: "Nuestros momentos",
+    texto: "Escribe el código de tu evento y descarga tus fotos y videos.",
+    pestana: "Bautizo de Jeronimo · Nuestros momentos",
+    pie: "Con cariño · Jeronimo · AJ Studio",
+   color: "#b07d2a"
+  },   // <-- esta coma es la que separa un evento del otro
+  {
+     id: "Skydropx",
+    buscar: /SKYDROPX/i,
+     logo: "img/sky.jpeg",
+    kicker: "",
+    nombre: "",
+    insignia: "",
+    fecha: "11 · Diciembre · 2026",
+    dedicatoria: "Gracias por acompañarme en este día más especial. Aquí viven nuestros recuerdos.",
+    titulo: "Nuestros momentos",
+    texto: "Escribe el código de tu evento y descarga tus fotos y videos.",
+    pestana: "Skydropx · Nuestros momentos",
+    pie: "Con cariño · Skydropx · AJ Studio",
+   
+   color: "#6bb0e8",
+colores: {
+  "--t1": "#6bb0e8",            // encabezado: parte clara
+  "--t2": "#4a94d2",            // encabezado: parte media
+  "--t3": "#3278b4",            // encabezado: bordes
+  "--pink": "#3d89c9",          // títulos y botón principal
+  "--pink-dark": "#3278b4",     // botón al pasar el cursor
+  "--ink": "#24577f",           // textos y botón Descargar
+  "--ink-hover": "#306d9c",
+  "--cyan": "#6bb0e8",           // detalles
+}
+  },
   {
     id: "Prom",
     buscar: /PROM/i,
@@ -365,7 +406,8 @@ const TEMAS = [
     pestana: "Prom 2026 · Nuestros momentos",
     pie: "Con cariño · Prom 2026 · AJ Studio",
    color: "#b07d2a"
-  },   // <-- esta coma es la que separa un evento del otro
+  },
+      // <-- esta coma es la que separa un evento del otro
   {
     id: "Brandon",
     buscar: /BRANDON/i,
