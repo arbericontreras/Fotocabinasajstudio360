@@ -9,7 +9,7 @@
   if(!o || Date.now() - o.ts > 10*60*1000) return;        /* datos de hace más de 10 min: se ignoran */
 
   /* Paquete: el nombre del plan del panel -> el código del paquete de pdf.html */
-  const mapa = {"Impresión en tira":"tira","Digital Pro":"dig","Cabina 360":"c360","Completo":"comp","Full Premium":"full"};
+  const mapa = {"Impresión en tira":"tira","Digital Pro":"dig","Cabina 360":"c360","Duo":"duo","Full Premium":"full"};
   const k = mapa[o.plan];
   if(k){ pk = k; const r = document.querySelector('input[name=pk][value='+k+']'); if(r) r.checked = true; }
 

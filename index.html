@@ -159,7 +159,7 @@ footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem;borde
 .exp{display:grid;grid-template-columns:340px minmax(0,1fr);gap:56px;align-items:center}
 .exp video{width:100%;max-width:340px;aspect-ratio:9/16;max-height:none;object-fit:cover;border-radius:24px;box-shadow:0 24px 50px rgba(27,23,64,.22);margin:0;background:#000}
 .show{position:relative;width:100%;max-width:560px;min-height:260px;aspect-ratio:4/3;border-radius:24px;overflow:hidden;box-shadow:0 24px 50px rgba(27,23,64,.22);background:var(--soft);justify-self:center}
-.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
 .show img.on{opacity:1}
 .dots{position:absolute;bottom:12px;left:0;right:0;display:flex;gap:7px;justify-content:center;z-index:2}
 .dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.55);padding:0;cursor:pointer}
@@ -190,25 +190,13 @@ footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem;borde
 </header>
 
 <main id="inicio">
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <h1>Más que un evento, una experiencia.</h1>
-      <p>Cabina 360 y fotocabina con impresión para que tu evento se recuerde, en bodas, quinces, cumpleaños y eventos corporativos en Bogotá. Y si quieres más diversión adicional, también tenemos recreación.</p>
-      
-    </div>
-    <div class="stage" aria-hidden="true">
-      <div class="ring"></div>
-      <div class="disc" id="disc"></div>
-    </div>
-  </div>
-</section>
 
 
 
 
 
-<section id="experiencias">
+
+<section id="experiencias" style="padding-top:48px">
   <div class="wrap">
     <div class="sec-head">
       <h2>Así se vive en un evento</h2>
@@ -287,12 +275,6 @@ footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem;borde
 
 <script src="config.js"></script>
 <script>
-const HERO = ["1.jpeg","cabinas.jpeg","foto1.jpg","foto2.jpg","5.jpeg","21.jpeg","11.jpeg"];
-const disc = document.getElementById("disc"); let h = 0;
-function hero(n){ const l=[...disc.querySelectorAll("img")]; if(!l.length) return; h=(n+l.length)%l.length; l.forEach((el,i)=>el.classList.toggle("on",i===h)); }
-HERO.forEach(f=>{ const i=new Image(); i.alt=""; i.onload=()=>hero(h); i.onerror=()=>{i.remove();hero(h);}; i.src="img/"+encodeURIComponent(f); disc.appendChild(i); });
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(()=>hero(h+1),3000);
-
 /* La configuración (zonas, precios, asesores, Firebase) está ahora en config.js */
 let sel = null, horas = 0;
 
@@ -358,13 +340,13 @@ CIUDADES.forEach(c=>document.getElementById("ciudad").add(new Option(c,c)));   /
 document.getElementById("fecha").min = new Date().toISOString().split("T")[0];
 render();
 
-const FOTOS = ["11.jpeg","14.jpeg","20.jpeg","4.jpeg","18.jpeg","WhatsApp 4.jpeg","WhatsApp 5.jpeg"];
+const FOTOS = ["11.jpeg","14.jpeg","20.jpeg","4.jpeg","18.jpeg","WhatsApp 4.jpeg","WhatsApp 5.jpeg","360.jpeg"];
 const show = document.getElementById("show"), dots = document.getElementById("dots");
 let idx = 0, timer;
 const slides = () => [...show.querySelectorAll("img")];
 function ir(n){ const l=slides(); if(!l.length) return; idx=(n+l.length)%l.length;
   l.forEach((el,i)=>el.classList.toggle("on",i===idx)); [...dots.children].forEach((d,i)=>d.classList.toggle("on",i===idx)); }
-function iniciar(){ clearInterval(timer); if(matchMedia("(prefers-reduced-motion: reduce)").matches) return; timer=setInterval(()=>ir(idx+1),3500); }
+function iniciar(){ clearInterval(timer); if(matchMedia("(prefers-reduced-motion: reduce)").matches) return; timer=setInterval(()=>ir(idx+1),1800); }
 function refrescar(){ dots.innerHTML=""; slides().forEach((_,i)=>{ const b=document.createElement("button"); b.setAttribute("aria-label","Ver foto "+(i+1)); b.onclick=()=>{ir(i);iniciar();}; dots.appendChild(b); }); ir(Math.min(idx,Math.max(slides().length-1,0))); }
 FOTOS.forEach(f=>{ const i=new Image(); i.alt="Evento con la Cabina 360 de AJ Studio"; i.onload=refrescar; i.onerror=()=>{i.remove();refrescar();}; i.src="img/"+encodeURIComponent(f); show.insertBefore(i,dots); });
 show.onmouseenter=()=>clearInterval(timer); show.onmouseleave=iniciar; iniciar();

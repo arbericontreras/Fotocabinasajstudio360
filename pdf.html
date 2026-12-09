@@ -128,7 +128,7 @@ const PK={
  tira:{n:'Impresión en tira',d:'Fotocabina con recuerdos físicos impresos al momento.',b:['tira','foto','all']},
  dig:{n:'Digital Pro',d:'Cabina digital con efectos (Proms y tira de fotos digital), enviado al instante.',b:['dig','all']},
  c360:{n:'Cabina 360',d:'Grabación de tu video con efectos de audio y video.',b:['v360','all']},
- comp:{n:'Completo',d:'Cabina 360 y fotocabina impresión tira: la experiencia completa.',b:['v360','tira','foto','all']},
+ comp:{n:'Duo',d:'Cabina 360 y fotocabina impresión tira: la experiencia completa.',b:['v360','tira','foto','all']},
  full:{n:'Full Premium',d:'Cabina 360 + fotocabina digital y fotocabina impresión tira: la experiencia más completa.',b:['v360','dig','tira','foto','all']}
 };
 const B={
@@ -298,7 +298,7 @@ load();$('fre').value=hoy();fillTerms();render();
 /* ---- Datos que envía el panel de asesores (asesor.html): llegan en la dirección, como ?d=... ---- */
 (function(){
  let o;try{const q=new URLSearchParams(location.search).get('d');if(!q)return;o=JSON.parse(q)}catch(e){return}
- const mapa={'Impresión en tira':'tira','Digital Pro':'dig','Cabina 360':'c360','Completo':'comp','Full Premium':'full'};
+ const mapa={'Impresión en tira':'tira','Digital Pro':'dig','Cabina 360':'c360','Duo':'duo','Full Premium':'full'};
  const k=mapa[o.plan];
  if(k){pk=k;const r=document.querySelector('input[name=pk][value='+k+']');if(r)r.checked=true}
  const poner=(id,v)=>{if(v!==undefined&&v!==null&&v!=='')$(id).value=v};
